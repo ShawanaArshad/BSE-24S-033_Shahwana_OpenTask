@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quizora is a responsive practice quiz app for HTML, CSS and JavaScript learners.">
+  <title>Quizora — Test what you know</title>
+
+  <!-- Bootstrap 5.3.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom styles must load after Bootstrap -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top site-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home" aria-label="Quizora home">
+        <span class="brand-mark">Q</span>
+        <span class="brand-name">quizora<span class="brand-dot">.</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavigation">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#topics">Explore topics</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how-it-works">How it works</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-nav-cta" href="#profile">Start a quiz <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero section -->
+    <section class="hero-section" id="home">
+      <div class="container hero-container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6 hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR DAILY DOSE OF LEARNING</div>
+            <h1>Small quizzes.<br><span>Big progress.</span></h1>
+            <p class="hero-description">Make what you learn stick. Take a quick quiz, get instant feedback, and see how far you have come.</p>
+            <div class="d-flex flex-wrap align-items-center gap-3 hero-actions">
+              <a class="btn btn-primary-custom" href="#profile">Start learning <span aria-hidden="true">→</span></a>
+              <a class="btn btn-link-custom" href="#topics">Explore topics <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-proof">
+              <div class="avatar-stack" aria-hidden="true"><span>H</span><span>C</span><span>J</span><span>+</span></div>
+              <p><strong>Learn at your own pace</strong><br><span>One question at a time.</span></p>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="preview-wrap">
+              <div class="preview-orbit orbit-one"></div>
+              <div class="preview-orbit orbit-two"></div>
+              <div class="quiz-preview-card">
+                <div class="preview-topline">
+                  <span class="preview-label"><span class="live-dot"></span> QUICK CHALLENGE</span>
+                  <span class="preview-counter">01 <span>/ 05</span></span>
+                </div>
+                <div class="preview-progress"><span></span></div>
+                <div class="preview-topic"><span class="mini-topic-icon">&lt;/&gt;</span> HTML BASICS</div>
+                <h2>Which tag is used to create a hyperlink?</h2>
+                <div class="preview-option"><span class="option-letter">A</span> <span>&lt;link&gt;</span></div>
+                <div class="preview-option selected"><span class="option-letter">B</span> <span>&lt;a&gt;</span><span class="option-check">✓</span></div>
+                <div class="preview-option"><span class="option-letter">C</span> <span>&lt;href&gt;</span></div>
+                <div class="preview-option"><span class="option-letter">D</span> <span>&lt;url&gt;</span></div>
+                <div class="preview-bottom"><span>You're doing great!</span><span class="preview-sparkle">✦</span></div>
+              </div>
+              <div class="floating-note note-score"><span class="note-icon">✦</span><span><strong>Instant results</strong><small>Know your score</small></span></div>
+              <div class="floating-note note-streak"><span class="streak-icon">↗</span><span><strong>Keep growing</strong><small>Practice makes progress</small></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick facts -->
+    <section class="quick-facts-section" aria-label="Quiz benefits">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-4"><div class="fact-item"><strong>05</strong><span>Questions per quiz</span></div></div>
+          <div class="col-4"><div class="fact-item"><strong>03</strong><span>Core topics</span></div></div>
+          <div class="col-4"><div class="fact-item"><strong>100%</strong><span>Self-paced learning</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic cards and search filter -->
+    <section class="topics-section section-space" id="topics">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="section-kicker">PICK YOUR CHALLENGE</span>
+          <h2>What do you want to <span>practice?</span></h2>
+          <p>Choose a topic and check your understanding with five quick questions.</p>
+        </div>
+
+        <div class="topic-toolbar mx-auto">
+          <label class="visually-hidden" for="topicSearch">Search quiz topics</label>
+          <span class="search-symbol" aria-hidden="true">⌕</span>
+          <input type="search" class="form-control topic-search" id="topicSearch" placeholder="Search a topic..." autocomplete="off">
+          <span class="search-hint">FILTER TOPICS</span>
+        </div>
+
+        <div class="row g-4 topic-grid" id="topicGrid">
+          <div class="col-md-6 col-lg-3 topic-card" data-topic-name="html" data-topic-description="structure markup web">
+            <article class="topic-card-inner topic-html h-100">
+              <div class="topic-card-top"><span class="topic-icon">&lt;/&gt;</span><span class="topic-number">01</span></div>
+              <span class="topic-tag">MARKUP</span>
+              <h3>HTML Basics</h3>
+              <p>Test your knowledge of elements, tags, and page structure.</p>
+              <div class="topic-card-bottom"><span>5 questions</span><button class="topic-start" type="button" data-topic="html" aria-label="Start HTML quiz">Start quiz <span aria-hidden="true">→</span></button></div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-3 topic-card" data-topic-name="css" data-topic-description="style design layout responsive">
+            <article class="topic-card-inner topic-css h-100">
+              <div class="topic-card-top"><span class="topic-icon topic-icon-css">✳</span><span class="topic-number">02</span></div>
+              <span class="topic-tag">STYLING</span>
+              <h3>CSS Essentials</h3>
+              <p>Explore selectors, layouts, colors, and responsive design.</p>
+              <div class="topic-card-bottom"><span>5 questions</span><button class="topic-start" type="button" data-topic="css" aria-label="Start CSS quiz">Start quiz <span aria-hidden="true">→</span></button></div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-3 topic-card" data-topic-name="javascript" data-topic-description="logic events functions coding">
+            <article class="topic-card-inner topic-js h-100">
+              <div class="topic-card-top"><span class="topic-icon topic-icon-js">JS</span><span class="topic-number">03</span></div>
+              <span class="topic-tag">INTERACTIVITY</span>
+              <h3>JavaScript</h3>
+              <p>Check your skills in variables, functions, and events.</p>
+              <div class="topic-card-bottom"><span>5 questions</span><button class="topic-start" type="button" data-topic="javascript" aria-label="Start JavaScript quiz">Start quiz <span aria-hidden="true">→</span></button></div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-3 topic-card" data-topic-name="mixed" data-topic-description="html css javascript bootstrap jquery">
+            <article class="topic-card-inner topic-mixed h-100">
+              <div class="topic-card-top"><span class="topic-icon topic-icon-mixed">✦</span><span class="topic-number">04</span></div>
+              <span class="topic-tag">MIX IT UP</span>
+              <h3>Mixed Practice</h3>
+              <p>A little of everything. Try a balanced web development quiz.</p>
+              <div class="topic-card-bottom"><span>5 questions</span><button class="topic-start" type="button" data-topic="mixed" aria-label="Start mixed practice quiz">Start quiz <span aria-hidden="true">→</span></button></div>
+            </article>
+          </div>
+        </div>
+        <p class="empty-search d-none" id="noTopicsMessage">No topics found. Try another search.</p>
+        <div class="topic-notice" id="topicNotice" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Profile form -->
+    <section class="profile-section section-space" id="profile">
+      <div class="container">
+        <div class="profile-panel row g-0 align-items-stretch">
+          <div class="col-lg-5 profile-intro">
+            <span class="section-kicker section-kicker-light">YOUR LEARNING SPACE</span>
+            <h2>Ready to put your knowledge to the test?</h2>
+            <p>Create your quick profile first. It helps us label your quiz results during this session.</p>
+            <div class="profile-points">
+              <div><span class="point-check">✓</span> No account or database needed</div>
+              <div><span class="point-check">✓</span> Instant score after each quiz</div>
+              <div><span class="point-check">✓</span> Practice as many times as you like</div>
+            </div>
+            <div class="profile-decoration" aria-hidden="true">Q<span>.</span></div>
+          </div>
+          <div class="col-lg-7 profile-form-area">
+            <div class="form-heading">
+              <span class="form-step">STEP 01 / 01</span>
+              <h3>Let’s get you started</h3>
+              <p>All fields are required to continue.</p>
+            </div>
+            <form id="profileForm" novalidate>
+              <div class="mb-3">
+                <label for="studentName" class="form-label">Your name</label>
+                <input type="text" class="form-control custom-input" id="studentName" name="studentName" placeholder="e.g. Alex Morgan" autocomplete="name">
+                <div class="field-error" id="nameError"></div>
+              </div>
+              <div class="mb-3">
+                <label for="studentEmail" class="form-label">Email address</label>
+                <input type="email" class="form-control custom-input" id="studentEmail" name="studentEmail" placeholder="you@example.com" autocomplete="email">
+                <div class="field-error" id="emailError"></div>
+              </div>
+              <div class="mb-3">
+                <label for="studentPassword" class="form-label">Create a password</label>
+                <input type="password" class="form-control custom-input" id="studentPassword" name="studentPassword" placeholder="At least 6 characters" autocomplete="new-password">
+                <div class="field-error" id="passwordError"></div>
+              </div>
+              <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+              <button type="submit" class="btn btn-primary-custom form-submit" id="profileSubmit">Continue to quizzes <span aria-hidden="true">→</span></button>
+              <p class="form-privacy">This demo keeps your profile only in this page session.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive quiz area -->
+    <section class="quiz-section" id="quizSection" aria-live="polite">
+      <div class="container">
+        <div class="quiz-panel" id="quizPanel" style="display: none;">
+          <div class="quiz-panel-header">
+            <div><span class="section-kicker">FOCUS MODE</span><h2 id="quizHeading">HTML Basics</h2></div>
+            <button type="button" class="quiz-exit" id="exitQuiz" aria-label="Close quiz">✕</button>
+          </div>
+          <div class="quiz-progress-meta"><span id="questionCounter">QUESTION 1 OF 5</span><span id="progressPercent">20%</span></div>
+          <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+          <div class="question-area">
+            <span class="question-label">YOUR QUESTION</span>
+            <h3 id="questionText">Question will appear here</h3>
+            <div class="answer-list" id="answerOptions"></div>
+            <p class="answer-feedback" id="answerFeedback" role="status" aria-live="polite">Select one answer to continue.</p>
+          </div>
+          <div class="quiz-panel-footer">
+            <span class="quiz-hint">Take your time — you’ve got this.</span>
+            <button type="button" class="btn btn-primary-custom next-question-btn" id="nextQuestionBtn" disabled>Next question <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent results and jQuery effects demo -->
+    <section class="progress-section section-space" id="how-it-works">
+      <div class="container">
+        <div class="row gy-4 align-items-start">
+          <div class="col-lg-5">
+            <span class="section-kicker">A SIMPLE ROUTINE</span>
+            <h2 class="progress-title">Learn a little.<br><span>Improve a lot.</span></h2>
+            <p class="progress-description">Pick a topic, answer five questions, and review your result. Every attempt is a chance to improve.</p>
+            <button class="tips-toggle" type="button" id="tipsToggle" aria-expanded="false" aria-controls="tipsPanel">Quick quiz tips <span class="tips-toggle-icon">＋</span></button>
+            <div class="tips-panel" id="tipsPanel" style="display: none;">
+              <p><strong>Read carefully.</strong> Check every option before choosing an answer.</p>
+              <p><strong>Learn from each attempt.</strong> Review your score and try the topic again.</p>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="history-card">
+              <div class="history-heading"><div><span class="section-kicker">YOUR SESSION</span><h3>Recent quiz results</h3></div><span class="history-live">LIVE</span></div>
+              <ul class="activity-list" id="activityList" aria-live="polite">
+                <li class="history-empty" id="emptyHistory">Your completed quizzes will appear here.</li>
+              </ul>
+              <div class="history-footnote"><span class="history-footnote-icon">↗</span> Results are stored only while this page is open.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <span class="brand-mark brand-mark-footer">Q</span>
+        <span class="brand-name brand-name-footer">quizora<span class="brand-dot">.</span></span>
+      </a>
+      <p>Made for curious minds. Keep learning, one question at a time.</p>
+      <span class="footer-copy">© <span id="currentYear">2026</span> Quizora</span>
+    </div>
+  </footer>
+
+  <!-- Result modal -->
+  <div class="modal fade" id="resultModal" tabindex="-1" aria-labelledby="resultModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content result-modal-content">
+        <div class="modal-body text-center">
+          <div class="result-icon" aria-hidden="true">✦</div>
+          <span class="section-kicker">QUIZ COMPLETED</span>
+          <h2 id="resultModalLabel">Nice work<span>!</span></h2>
+          <p class="result-greeting" id="resultGreeting">Here is how you did.</p>
+          <div class="result-score-wrap"><strong id="resultScore">0/5</strong><span id="resultPercent">0% score</span></div>
+          <p class="result-message" id="resultMessage">Every attempt helps you learn.</p>
+          <button type="button" class="btn btn-primary-custom result-close-btn" data-bs-dismiss="modal">Choose another topic <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript libraries: jQuery first, then Bootstrap -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
